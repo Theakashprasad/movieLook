@@ -83,6 +83,7 @@ interface TmdbMovieDetailRaw {
   runtime?: number | null;
   vote_average?: number;
   popularity?: number;
+  imdb_id?: string | null;
 }
 
 let genreCache: Map<number, string> | null = null;
@@ -204,6 +205,7 @@ export async function fetchTmdbMovieDetails(tmdbId: number): Promise<TmdbMovie |
       runtime: typeof raw.runtime === "number" && raw.runtime > 0 ? raw.runtime : undefined,
       voteAverage: Number((raw.vote_average ?? 0).toFixed(1)),
       popularity: raw.popularity,
+      imdbId: raw.imdb_id?.trim() || undefined,
     };
   } catch {
     return null;

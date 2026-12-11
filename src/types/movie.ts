@@ -13,6 +13,7 @@ export interface TmdbMovie {
   runtime?: number;
   voteAverage: number;
   popularity?: number;
+  imdbId?: string;
 }
 
 export interface MovieEntry {
@@ -27,6 +28,7 @@ export interface MovieEntry {
   genres: string[];
   runtime?: number;
   tmdbVoteAverage?: number;
+  imdbId?: string;
   personalRating?: number;
   status: WatchStatus;
   isFavourite: boolean;

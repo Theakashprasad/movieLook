@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Film, Heart, Plus, Search, X } from "lucide-react";
+import { Check, Film, Heart, Plus, Search, Star, X } from "lucide-react";
 import { useCollection } from "@/components/providers/CollectionProvider";
 import { entryToTmdbMovie } from "@/components/movie/MovieCard";
 import { MoviePoster } from "@/components/movie/MoviePoster";
@@ -404,11 +404,24 @@ function QuickAddModalInner({ onClose }: { onClose: () => void }) {
                             <p className="truncate text-sm font-black text-[#0a0f24]">
                               {displayMovie.title}
                             </p>
-                            <p className="truncate text-xs font-bold text-[#5a4a2a]">
-                              {getReleaseYear(displayMovie.releaseDate)} ·{" "}
-                              {getLanguageLabel(displayMovie.originalLanguage)} ·{" "}
-                              {displayMovie.genres.slice(0, 2).join(", ")}
-                            </p>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#5a4a2a]">
+                              <span className="inline-flex items-center gap-1 rounded-md border-2 border-[#0a0f24] bg-[#ffe14a] px-1.5 py-0.5 text-[11px] font-black text-[#0a0f24] shadow-[1.5px_1.5px_0_#0a0f24]">
+                                <Star className="h-3 w-3 fill-[#ff7a1a] text-[#0a0f24]" />
+                                <span>
+                                  {displayMovie.voteAverage > 0
+                                    ? `${displayMovie.voteAverage.toFixed(1)} / 10`
+                                    : "Unrated"}
+                                </span>
+                                <span className="text-[9px] uppercase text-[#5a4a2a]">
+                                  TMDB
+                                </span>
+                              </span>
+                              <span className="truncate">
+                                {getReleaseYear(displayMovie.releaseDate)} ·{" "}
+                                {getLanguageLabel(displayMovie.originalLanguage)} ·{" "}
+                                {displayMovie.genres.slice(0, 2).join(", ") || "Film"}
+                              </span>
+                            </div>
                           </div>
                         </div>
 

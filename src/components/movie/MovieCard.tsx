@@ -144,5 +144,6 @@ export function entryToTmdbMovie(entry: MovieEntry): TmdbMovie {
     genres: entry.genres ?? [],
     runtime: entry.runtime,
     voteAverage: entry.tmdbVoteAverage ?? 0,
+    imdbId: entry.imdbId,
   };
 }

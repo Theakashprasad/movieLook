@@ -104,6 +104,7 @@ export async function serverFindMovie(tmdbId: number): Promise<TmdbMovie | null>
       genres: saved.genres ?? [],
       runtime: saved.runtime,
       voteAverage: saved.tmdbVoteAverage ?? 0,
+      imdbId: saved.imdbId,
     };
     return applyOverride(fromSaved, overrides);
   }
@@ -289,7 +290,7 @@ export async function serverAddEntry(
 
   let source = payload.movieSnapshot ?? null;
 
-  if (isTmdbConfigured() && payload.tmdbId > 0 && (!source || !source.runtime)) {
+  if (isTmdbConfigured() && payload.tmdbId > 0 && (!source || !source.runtime || !source.imdbId)) {
     const enriched = await fetchTmdbMovieDetails(payload.tmdbId);
     if (enriched) {
       source = source
@@ -300,6 +301,8 @@ export async function serverAddEntry(
             genres: source.genres?.length ? source.genres : enriched.genres,
             overview: source.overview || enriched.overview,
             posterPath: source.posterPath ?? enriched.posterPath,
+            imdbId: source.imdbId ?? enriched.imdbId,
+            voteAverage: source.voteAverage || enriched.voteAverage,
           }
         : enriched;
     }
@@ -323,6 +326,7 @@ export async function serverAddEntry(
     genres: source.genres ?? [],
     ...(source.runtime ? { runtime: source.runtime } : {}),
     tmdbVoteAverage: source.voteAverage ?? 0,
+    ...(source.imdbId ? { imdbId: source.imdbId } : {}),
     ...(isWatched && payload.personalRating !== undefined
       ? { personalRating: payload.personalRating }
       : {}),

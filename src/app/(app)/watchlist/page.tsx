@@ -2,7 +2,15 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Bookmark, Check, CheckCircle2, Copy, Trash2 } from "lucide-react";
+import {
+  Bookmark,
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Star,
+  Trash2,
+} from "lucide-react";
 import { useCollection } from "@/components/providers/CollectionProvider";
 import { ConfirmRemoveModal } from "@/components/movie/ConfirmRemoveModal";
 import { entryToTmdbMovie } from "@/components/movie/MovieCard";
@@ -188,6 +196,28 @@ function WatchQueueCard({
         <div>
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <StatusBadge status={entry.status} />
+            <span className="inline-flex items-center gap-1 rounded-lg border-2 border-[#0a0f24] bg-[#ffe14a] px-2 py-0.5 text-[11px] font-black text-[#0a0f24] shadow-[2px_2px_0_#0a0f24]">
+              <Star className="h-3 w-3 fill-[#ff7a1a] text-[#0a0f24]" />
+              <span>
+                {entry.tmdbVoteAverage && entry.tmdbVoteAverage > 0
+                  ? `${entry.tmdbVoteAverage.toFixed(1)} / 10`
+                  : "Unrated"}
+              </span>
+              <span className="text-[9px] uppercase tracking-wide text-[#5a4a2a]">
+                TMDB
+              </span>
+            </span>
+            {entry.imdbId && (
+              <a
+                href={`https://www.imdb.com/title/${entry.imdbId}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 rounded-lg border-2 border-[#0a0f24] bg-[#f5c518] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0a0f24] shadow-[2px_2px_0_#0a0f24] transition hover:brightness-95"
+              >
+                <span>IMDb</span>
+                <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            )}
             <span className="text-[11px] font-extrabold text-[#5a4a2a] sm:text-xs">
               {getReleaseYear(entry.releaseDate)} ·{" "}
               {getLanguageLabel(entry.originalLanguage)}
