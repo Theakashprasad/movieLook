@@ -77,9 +77,12 @@ export function MovieCard({
         {/* Score + Action Row */}
         <div className="flex items-center justify-between gap-1.5">
           {entry?.personalRating !== undefined ? (
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-black text-[#b84a00] dark:text-[#ffe14a] sm:text-sm">
+            <span className="inline-flex shrink-0 items-baseline gap-0.5 text-xs font-black text-[#b84a00] dark:text-[#ffe14a] sm:text-sm">
               <span className="text-[#ff7a1a] dark:text-[#ffe14a]">★</span>
               <span>{entry.personalRating.toFixed(1)}</span>
+              <span className="text-[10px] font-extrabold text-[var(--text-muted)] sm:text-[11px]">
+                /10
+              </span>
             </span>
           ) : (
             <span className="truncate text-[11px] font-extrabold text-[var(--text-muted)] sm:text-xs">

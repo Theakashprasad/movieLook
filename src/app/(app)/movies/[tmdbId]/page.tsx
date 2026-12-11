@@ -140,9 +140,14 @@ export default function MovieDetailsPage({
               <div className="mt-1 flex items-center gap-1.5">
                 <span className="text-lg text-[#ff7a1a]">★</span>
                 <span className="font-display text-3xl leading-none text-[#0a0f24]">
-                  {existingEntry?.personalRating !== undefined
-                    ? existingEntry.personalRating.toFixed(1)
-                    : "—"}
+                  {existingEntry?.personalRating !== undefined ? (
+                    <>
+                      {existingEntry.personalRating.toFixed(1)}
+                      <span className="ml-1 text-base text-[#5a4a2a]">/ 10</span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </span>
               </div>
             </div>
@@ -154,7 +159,14 @@ export default function MovieDetailsPage({
               <div className="mt-1 flex items-center gap-1.5">
                 <Star className="h-4 w-4 text-[#5a4a2a]" />
                 <span className="font-display text-3xl leading-none text-[#0a0f24]">
-                  {movie.voteAverage > 0 ? movie.voteAverage.toFixed(1) : "—"}
+                  {movie.voteAverage > 0 ? (
+                    <>
+                      {movie.voteAverage.toFixed(1)}
+                      <span className="ml-1 text-base text-[#5a4a2a]">/ 10</span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </span>
               </div>
             </div>

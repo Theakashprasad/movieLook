@@ -64,10 +64,8 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
   const featuredMovie = featuredEntry ? entryToTmdbMovie(featuredEntry) : null;
   const featuredScore =
     featuredEntry?.personalRating ?? featuredEntry?.tmdbVoteAverage ?? 0;
-  const featuredPower =
-    featuredScore > 0
-      ? Math.round(featuredScore * 1000).toLocaleString("en-US")
-      : "—";
+  const featuredRatingLabel =
+    featuredScore > 0 ? `★ ${featuredScore.toFixed(1)} / 10` : "Not rated yet";
 
   const openModal = (movie: TmdbMovie, entry?: MovieEntry) => {
     setModalMovie(movie);
@@ -112,8 +110,8 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
 
           <p className="mb-5 max-w-[520px] text-sm font-bold leading-[1.7] text-[var(--text-muted)] sm:mb-6 sm:text-base">
             Search your personal movie database, add new films directly from TMDB,
-            give each movie your own 0.5 to 10 rating, and watch your power level
-            grow.
+            give each movie your own 0.5 to 10 rating, and track your top-rated
+            favourites.
           </p>
 
           <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
@@ -149,7 +147,7 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
             />
 
             <span className="font-display absolute left-4 top-4 rounded-lg bg-[#0a0f24] px-3 py-1 text-xs tracking-[0.06em] text-[#ffe14a] sm:left-5 sm:text-base">
-              {stats.topRatedMovies[0] ? "Strongest film" : "Latest in diary"}
+              {stats.topRatedMovies[0] ? "Top rated film" : "Latest in diary"}
             </span>
 
             <div className="relative z-10 max-w-md">
@@ -163,7 +161,7 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
                 className="font-display block text-lg tracking-[0.05em] text-[#ffe14a] sm:text-xl"
                 style={{ textShadow: "2px 2px 0 #0a0f24" }}
               >
-                Power level: {featuredPower}
+                Rating: {featuredRatingLabel}
               </span>
               <p
                 className="mt-1 text-xs font-extrabold text-white/95 sm:text-sm"
@@ -242,10 +240,17 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
           className="shonen-panel group rounded-[14px] px-4 py-3.5 transition-transform duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0a0f24] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none sm:px-5 sm:py-4"
         >
           <small className="block text-xs font-black uppercase tracking-wider text-[#a04a00]">
-            Average power
+            Avg rating
           </small>
           <b className="font-display mt-0.5 block text-3xl leading-none text-[#0a0f24] sm:text-[42px]">
-            {stats.averageRating !== null ? stats.averageRating.toFixed(1) : "—"}
+            {stats.averageRating !== null ? (
+              <>
+                {stats.averageRating.toFixed(1)}
+                <span className="ml-1 text-lg text-[#5a4a2a] sm:text-2xl">/ 10</span>
+              </>
+            ) : (
+              "—"
+            )}
           </b>
         </Link>
 
@@ -357,16 +362,16 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
         )}
       </section>
 
-      {/* Battle Ranking List */}
+      {/* Top Rated By You Ranking List */}
       {stats.topRatedMovies.length > 0 && (
         <section className="mb-10">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="font-display text-3xl tracking-[0.04em] text-[var(--text-primary)] sm:text-[40px]">
-                Battle ranking
+                Top rated by you
               </h2>
               <p className="mt-0.5 text-sm font-bold text-[var(--text-muted)]">
-                Your strongest films, ranked by your own scores.
+                Your highest-rated films on a 0.5 to 10 scale.
               </p>
             </div>
             <Link
@@ -381,12 +386,11 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
             {stats.topRatedMovies.slice(0, 5).map((entry, idx) => {
               const score = entry.personalRating ?? 0;
               const pct = Math.min(100, Math.max(5, score * 10));
-              const power = Math.round(score * 1000).toLocaleString("en-US");
               return (
                 <li key={entry._id}>
                   <Link
                     href={`/movies/${entry.tmdbId}`}
-                    className="shonen-panel grid grid-cols-[40px_1fr_90px] items-center gap-3 rounded-[14px] px-4 py-3 transition-transform duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0a0f24] sm:grid-cols-[56px_1fr_minmax(100px,2fr)_110px] sm:gap-4"
+                    className="shonen-panel grid grid-cols-[36px_1fr_auto] items-center gap-3 rounded-[14px] px-4 py-3 transition-transform duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0a0f24] sm:grid-cols-[56px_1fr_minmax(100px,2fr)_110px] sm:gap-4"
                   >
                     <span
                       className="font-display text-3xl leading-none text-[#ff7a1a] sm:text-4xl"
@@ -431,8 +435,11 @@ function HomeInner({ initialQuery }: { initialQuery: string }) {
                       />
                     </div>
 
-                    <b className="font-display text-right text-xl tracking-wide text-[#0a0f24] sm:text-2xl">
-                      {power}
+                    <b className="font-display whitespace-nowrap text-right text-xl tracking-wide text-[#0a0f24] sm:text-2xl">
+                      {score.toFixed(1)}
+                      <span className="ml-1 text-sm text-[#5a4a2a] sm:text-base">
+                        / 10
+                      </span>
                     </b>
                   </Link>
                 </li>
